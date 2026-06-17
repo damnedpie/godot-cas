@@ -2,21 +2,21 @@
 
 name="GodotCas"
 binary_type="local"
-binary="GodotCas.4.7.3.release.aar"
+binary="GodotCas.4.7.4.release.aar"
 
 [dependencies]
 
 remote=[
 	"com.google.android.gms:play-services-ads-identifier:18.1.0",
-	"com.cleveradssolutions:cas-sdk:4.7.3",
-	"com.cleveradssolutions:ironsource:9.4.3.0",
+	"com.cleveradssolutions:cas-sdk:4.7.4",
+	"com.cleveradssolutions:ironsource:9.4.3.1",
 	"com.cleveradssolutions:unity:4.18.1.0",
-	"com.cleveradssolutions:google:25.2.0.3",
-	"com.cleveradssolutions:vungle:7.7.4.0",
-	"com.cleveradssolutions:inmobi:11.3.0.1",
-	"com.cleveradssolutions:mintegral:17.1.61.1",
-	"com.cleveradssolutions:applovin:13.6.2.3",
-	"com.cleveradssolutions:pangle:8.1.0.3",
+	"com.cleveradssolutions:google:25.2.0.4",
+	"com.cleveradssolutions:vungle:7.7.4.1",
+	"com.cleveradssolutions:inmobi:11.3.0.2",
+	"com.cleveradssolutions:mintegral:17.1.61.2",
+	"com.cleveradssolutions:applovin:13.6.3.0",
+	"com.cleveradssolutions:pangle:8.1.0.4",
 	"com.cleveradssolutions:bigo:5.9.0.0",
 	"com.cleveradssolutions:yango:8.1.0.0",
 	"com.cleveradssolutions:facebook:6.21.0.1",
@@ -28,6 +28,6 @@ remote=[
 
 custom_maven_repos=[
 	"https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea",
-    "https://artifact.bytedance.com/repository/pangle",
-    "https://ysonetwork.s3.eu-west-3.amazonaws.com/sdk/android",
+	"https://artifact.bytedance.com/repository/pangle",
+	"https://ysonetwork.s3.eu-west-3.amazonaws.com/sdk/android",
 ]

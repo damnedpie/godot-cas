@@ -37,7 +37,7 @@ android {
 
 dependencies {
 	compileOnly "org.godotengine:godot:${godotVersion}.stable"
-	compileOnly 'com.cleveradssolutions:cas-sdk:4.7.3'
+	compileOnly "com.cleveradssolutions:cas-sdk:${pluginVersionName}"
 	compileOnly 'com.tenjin:android-sdk:+'
 }
 
