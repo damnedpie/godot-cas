@@ -1,11 +1,11 @@
-# Godot CAS 4.7.4
-[![CAS.AI](https://img.shields.io/badge/CAS.AI_SDK_4.7.4-blue?style=for-the-badge&logoSize=auto)](https://cas.ai/)
-[![Godot](https://img.shields.io/badge/Godot%20Engine-3.6.2-blue?style=for-the-badge&logo=godotengine&logoSize=auto)](https://godotengine.org/)
-[![Godot](https://img.shields.io/badge/Godot%20Engine-4.6.3-blue?style=for-the-badge&logo=godotengine&logoSize=auto)](https://godotengine.org/)
+# Godot CAS 4.8.0
+[![CAS.AI](https://img.shields.io/badge/CAS.AI_SDK_4.8.0-blue?style=for-the-badge&logoSize=auto)](https://cas.ai/)
+[![Godot](https://img.shields.io/badge/Godot%20Engine-3.6.3-blue?style=for-the-badge&logo=godotengine&logoSize=auto)](https://godotengine.org/)
+[![Godot](https://img.shields.io/badge/Godot%20Engine-4.7.2-blue?style=for-the-badge&logo=godotengine&logoSize=auto)](https://godotengine.org/)
 [![GitHub License](https://img.shields.io/github/license/damnedpie/godot-cas?style=for-the-badge)](https://github.com/damnedpie/godot-cas/blob/main/LICENSE)
 [![GitHub Repo stars](https://img.shields.io/github/stars/damnedpie/godot-cas?style=for-the-badge&logo=github&logoSize=auto&color=%23FFD700)](https://github.com/damnedpie/godot-cas/stargazers)
 
-CAS SDK 4.7.4 Android plugin for Godot. Built on Godot 3.6.2 / Godot 4.6.3 dependencies.
+CAS SDK 4.8.0 Android plugin for Godot. Built on Godot 3.6.3 / Godot 4.7.2 dependencies.
 
 [**Official Docs**](https://docs.page/cleveradssolutions/docs/general)
 
@@ -44,7 +44,7 @@ To use CAS Gradle plugin, there are some key differences from Manual integration
 
 name="GodotCas"
 binary_type="local"
-binary="GodotCas.4.6.5.release.aar"
+binary="GodotCas.4.8.0.release.aar"
 
 [dependencies]
 
@@ -64,7 +64,7 @@ plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
     // CAS Gradle Plugin
-    id 'com.cleveradssolutions.gradle-plugin' version "4.6.5"
+    id 'com.cleveradssolutions.gradle-plugin' version "4.8.0"
 	//...
 	//...
 }
@@ -151,7 +151,7 @@ plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
     // CAS Gradle Plugin
-    id 'com.cleveradssolutions.gradle-plugin' version "4.6.5"
+    id 'com.cleveradssolutions.gradle-plugin' version "4.8.0"
 }
 
 cas {
@@ -200,9 +200,6 @@ setTestAdMode(enabled:bool) -> void
 # See https://docs.page/cleveradssolutions/docs/Android/Impression-Level-Data#automatic-collect-ad-revenue
 # If using this, make sure you have TenjinSDK dependency in GodotCas.gdap configuration.
 setTenjinKey(key:String) -> void
-
-# See https://docs.page/cleveradssolutions/docs/Android/Additional-Meta-AudienceNetwork-steps
-setFacebookLDU(enabled:bool) -> void
 ```
 
 ### Testing and debugging

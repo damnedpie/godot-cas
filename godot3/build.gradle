@@ -1,19 +1,20 @@
 plugins {
 	id("com.android.library") version("8.6.1")
+	id("org.jetbrains.kotlin.android") version("$kotlinVersion")
 }
 
-ext.godotVersion = "3.6.2"
+ext.godotVersion = "3.6.3"
 
 android {
 	namespace "com.onecat.godotcas"
-	compileSdk 35
+	compileSdk 36
 	compileOptions {
 		sourceCompatibility JavaVersion.VERSION_17
 		targetCompatibility JavaVersion.VERSION_17
 	}
 	defaultConfig {
 		minSdkVersion 24
-		targetSdkVersion 35
+		targetSdkVersion 36
 		versionCode pluginVersionCode
 		versionName pluginVersionName
 		consumerProguardFiles("proguard-rules.pro")
@@ -26,8 +27,7 @@ android {
 			minifyEnabled false
 		}
 	}
-	ndkVersion '28.1.13356709'
-	buildToolsVersion '35.0.0'
+	buildToolsVersion '36.1.0'
 	libraryVariants.configureEach { variant ->
 		variant.outputs.all { output ->
 			output.outputFileName = "GodotCas.$pluginVersionName.${variant.name}.aar"
@@ -38,7 +38,9 @@ android {
 dependencies {
 	compileOnly "org.godotengine:godot:${godotVersion}.stable"
 	compileOnly "com.cleveradssolutions:cas-sdk:${pluginVersionName}"
-	compileOnly 'com.tenjin:android-sdk:+'
+	compileOnly 'com.tenjin:android-sdk:1.21.0'
+	implementation "com.facebook.android:audience-network-sdk:6.22.0"
+	implementation 'com.facebook.infer.annotation:infer-annotation:0.18.0'
 }
 
 tasks.register('buildIntoRelease', Copy) {

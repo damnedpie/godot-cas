@@ -1,6 +1,7 @@
 ext.zipName = "godot-cas"
-ext.pluginVersionName = "4.7.4"
+ext.pluginVersionName = "4.8.0"
 ext.pluginVersionCode = 1
+ext.kotlinVersion = "2.2.0"
 
 import groovy.json.JsonSlurper;
 
