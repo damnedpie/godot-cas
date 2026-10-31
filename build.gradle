@@ -1,5 +1,5 @@
 ext.zipName = "godot-cas"
-ext.pluginVersionName = "4.8.0"
+ext.pluginVersionName = "4.8.3"
 ext.pluginVersionCode = 1
 ext.kotlinVersion = "2.2.0"
 
@@ -16,7 +16,7 @@ tasks.register('parseAdaptersList') {
         filters.add(filtersInfo.get(i))
     }
     ArrayList adaptersInfo = jsonMap.get("adapters")
-    List<Map<String, Object>> adapters = [];
+    List<Map<String, Object>> adapters = []
     for (int i = 0; i < adaptersInfo.size(); i++) {
         adapters.add(adaptersInfo.get(i))
     }
@@ -29,7 +29,7 @@ tasks.register('parseAdaptersList') {
         String repString = filter.get("name").concat(" repositories: \n")
         for (Map<String, Object> adapter : adapters) {
             int[] contains = filter.get("contains")
-            if (contains.contains(adapter.get("id"))) {
+            if (contains != null && contains.contains(adapter.get("id"))) {
                 Map<String, String> adapterLibs = adapter.get("libs")[0]
                 depString += "\t\""
                 depString += adapterLibs.get("name")
