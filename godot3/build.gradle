@@ -1,5 +1,5 @@
 plugins {
-	id("com.android.library") version("8.6.1")
+	id("com.android.library") version("8.13.1")
 	id("org.jetbrains.kotlin.android") version("$kotlinVersion")
 }
 
@@ -19,14 +19,6 @@ android {
 		versionName pluginVersionName
 		consumerProguardFiles("proguard-rules.pro")
 	}
-	buildTypes {
-		debug {
-			minifyEnabled false
-		}
-		release {
-			minifyEnabled false
-		}
-	}
 	buildToolsVersion '36.1.0'
 	libraryVariants.configureEach { variant ->
 		variant.outputs.all { output ->
@@ -38,8 +30,8 @@ android {
 dependencies {
 	compileOnly "org.godotengine:godot:${godotVersion}.stable"
 	compileOnly "com.cleveradssolutions:cas-sdk:${pluginVersionName}"
-	compileOnly 'com.tenjin:android-sdk:1.23.0'
-	implementation "com.facebook.android:audience-network-sdk:6.22.0"
+	compileOnly 'com.tenjin:android-sdk:2.0.2'
+	implementation "com.facebook.android:audience-network-sdk:6.22.1"
 	implementation 'com.facebook.infer.annotation:infer-annotation:0.18.0'
 }
 

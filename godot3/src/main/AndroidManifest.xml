@@ -8,10 +8,6 @@
     <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />
     <application>
         <meta-data
-            android:name="android.net.security_config"
-            android:resource="@xml/network_security_config"
-            tools:replace="android:resource" />
-        <meta-data
             android:name="org.godotengine.plugin.v1.GodotCas"
             android:value="com.onecat.godotcas.GodotCas" />
     </application>

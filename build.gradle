@@ -1,7 +1,7 @@
 ext.zipName = "godot-cas"
-ext.pluginVersionName = "4.8.3"
+ext.pluginVersionName = "4.9.0"
 ext.pluginVersionCode = 1
-ext.kotlinVersion = "2.2.0"
+ext.kotlinVersion = "2.2.21"
 
 import groovy.json.JsonSlurper;
 
@@ -25,7 +25,14 @@ tasks.register('parseAdaptersList') {
     outputStrings.add("Parsed from ".concat("https://github.com/cleveradssolutions/CAS-Unity/blob/master/Editor/BuildConfig/CASAndroidMediation.list").concat("\n"))
     for (Map<String, Object> filter : filters) {
         String depString = filter.get("name").concat(" dependencies: \n")
-        depString += "\t\"com.cleveradssolutions:cas-sdk:".concat(jsonMap.get("version")).concat("\",\n")
+        List<Map<String, String>> filterLibs = filter.get("libs")
+        if (filterLibs != null) {
+            for (Map<String, String> library : filterLibs) {
+                depString += "\t\"".concat(library.get("name")).concat(library.get("version")).concat("\",\n")
+            }
+        } else {
+            depString += "\t\"com.cleveradssolutions:cas-sdk:".concat(jsonMap.get("version")).concat("\",\n")
+        }
         String repString = filter.get("name").concat(" repositories: \n")
         for (Map<String, Object> adapter : adapters) {
             int[] contains = filter.get("contains")

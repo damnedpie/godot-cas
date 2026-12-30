@@ -12,6 +12,17 @@ enum CONSENT_STATUS {
 	DENIED = 2
 }
 
+enum CONSENT_FLOW_RESULT {
+	UNKNOWN = 0,
+	OBTAINED = 3,
+	NOT_REQUIRED = 4,
+	UNAVAILABLE = 5,
+	INTERNAL_ERROR = 10,
+	NETWORK_ERROR = 11,
+	CONTEXT_INVALID = 12,
+	FLOW_STILL_SHOWING = 13
+}
+
 enum CCPA_STATUS {
 	UNDEFINED = 0,
 	OPT_OUT_SALE = 1,
@@ -412,7 +423,7 @@ func connectSignals() -> void:
 func _onInitializationFinished(initErrorOrNull:String, userCountryISO2orNull:String, protectionApplied:bool, consentFlowStatus:int) -> void:
 	emit_signal("initialization_finished", initErrorOrNull, userCountryISO2orNull, protectionApplied, consentFlowStatus)
 
-## Fires when consent manager was invoked manually and consent status is obtained.
+## Fires when consent manager is dismissed and consent status is obtained. See CONSENT_FLOW_RESULT for options.
 func _onConsentFlowStatusChanged(status:int) -> void:
 	emit_signal("consent_flow_status_changed", status)
 

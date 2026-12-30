@@ -1,9 +1,5 @@
 package com.onecat.godotcas;
 
-import static com.onecat.godotcas.Utils.adContentInfoToDictionary;
-import static com.onecat.godotcas.Utils.adStatusHandlerToDictionary;
-import static com.onecat.godotcas.Utils.fieldsToDictionary;
-
 import android.app.Activity;
 import android.content.Context;
 import android.net.ConnectivityManager;
@@ -12,27 +8,22 @@ import android.util.Log;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.FrameLayout.LayoutParams;
-
-import com.cleveradssolutions.sdk.AdContentInfo;
-import com.cleveradssolutions.sdk.AdFormat;
-import com.cleveradssolutions.sdk.OnAdImpressionListener;
-import com.cleveradssolutions.sdk.screen.CASAppOpen;
+import com.cleveradssolutions.sdk.*;
 import com.cleveradssolutions.sdk.screen.*;
+import com.cleveradssolutions.sdk.screen.CASAppOpen;
 import com.cleversolutions.ads.*;
 import com.cleversolutions.ads.android.CAS;
 import com.cleversolutions.ads.android.CAS.ManagerBuilder;
 import com.cleversolutions.ads.android.CASBannerView;
 import com.facebook.ads.AdSettings;
 import com.tenjin.android.TenjinSDK;
-
 import org.godotengine.godot.Dictionary;
 import org.godotengine.godot.Godot;
-import org.godotengine.godot.plugin.GodotPlugin;
-import org.godotengine.godot.plugin.SignalInfo;
-import org.godotengine.godot.plugin.UsedByGodot;
-
+import org.godotengine.godot.plugin.*;
 import java.util.HashSet;
 import java.util.Set;
+
+import static com.onecat.godotcas.Utils.*;
 
 @SuppressWarnings({"unused"})
 public class GodotCas extends GodotPlugin {
@@ -227,7 +218,10 @@ public class GodotCas extends GodotPlugin {
 		ManagerBuilder builder = CAS.buildManager()
 				.withCasId(getCasId())
 				.withConsentFlow(new ConsentFlow(useBuiltInConsentManager).withDismissListener(
-						i -> checkMetaLDU())
+						status -> {
+							checkMetaLDU();
+							emitSignal(Signals.CONSENT_FLOW_STATUS_CHANGED, status);
+						})
 				)
 				.withTestAdMode(testAdMode)
 				.withFramework("Godot", engineVersion)

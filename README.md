@@ -1,13 +1,17 @@
-# Godot CAS 4.8.3
-[![CAS.AI](https://img.shields.io/badge/CAS.AI_SDK_4.8.3-blue?style=for-the-badge&logoSize=auto)](https://cas.ai/)
+# Godot CAS 4.9.0
+[![CAS.AI](https://img.shields.io/badge/CAS.AI_SDK_4.9.0-blue?style=for-the-badge&logoSize=auto)](https://cas.ai/)
 [![Godot](https://img.shields.io/badge/Godot%20Engine-3.6.3-blue?style=for-the-badge&logo=godotengine&logoSize=auto)](https://godotengine.org/)
-[![Godot](https://img.shields.io/badge/Godot%20Engine-4.7.2-blue?style=for-the-badge&logo=godotengine&logoSize=auto)](https://godotengine.org/)
+[![Godot](https://img.shields.io/badge/Godot%20Engine-4.8.0-blue?style=for-the-badge&logo=godotengine&logoSize=auto)](https://godotengine.org/)
 [![GitHub License](https://img.shields.io/github/license/damnedpie/godot-cas?style=for-the-badge)](https://github.com/damnedpie/godot-cas/blob/main/LICENSE)
 [![GitHub Repo stars](https://img.shields.io/github/stars/damnedpie/godot-cas?style=for-the-badge&logo=github&logoSize=auto&color=%23FFD700)](https://github.com/damnedpie/godot-cas/stargazers)
 
-CAS SDK 4.8.3 Android plugin for Godot. Built on Godot 3.6.3 / Godot 4.7.2 dependencies.
+CAS SDK 4.9.0 Android plugin for Godot. Built on Godot 3.6.3 / Godot 4.8.0 dependencies.
 
 [**Official Docs**](https://docs.page/cleveradssolutions/docs/general)
+
+## Important update
+
+CAS.AI now provides their official plugin for Godot, but only the Godot 4.x branch! If you are using Godot 4 (god help you) I highly encourage you to look into using the [official plugin](https://github.com/cleveradssolutions/CAS-Godot).
 
 ## Setup
 
@@ -44,7 +48,7 @@ To use CAS Gradle plugin, there are some key differences from Manual integration
 
 name="GodotCas"
 binary_type="local"
-binary="GodotCas.4.8.3.release.aar"
+binary="GodotCas.4.9.0.release.aar"
 
 [dependencies]
 
@@ -64,7 +68,7 @@ plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
     // CAS Gradle Plugin
-    id 'com.cleveradssolutions.gradle-plugin' version "4.8.3"
+    id 'com.cleveradssolutions.gradle-plugin' version "4.9.0"
 	//...
 	//...
 }
@@ -129,6 +133,11 @@ allprojects {
                 includeGroup("com.verve")
             }
         }
+		maven {
+			name = "DisplayIOAdsRepo"
+			url = uri("https://maven.display.io/")
+			content { includeGroup("com.brandio.ads") }
+		}
 
         // Godot user plugins custom maven repos
         String[] mavenRepos = getGodotPluginsMavenRepos()
@@ -151,7 +160,7 @@ plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
     // CAS Gradle Plugin
-    id 'com.cleveradssolutions.gradle-plugin' version "4.8.3"
+    id 'com.cleveradssolutions.gradle-plugin' version "4.9.0"
 }
 
 cas {
